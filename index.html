@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adams Morgan Community Alliance | adamsmorgancommunityalliance.bond</title>
+  <meta name="description" content="Official website of Adams Morgan Community Alliance (EIN: 82-1834452), a Washington, DC 501(c)(3) nonprofit dedicated to neighborhood advocacy, civic engagement, cultural & small business vitality, green spaces, and community support in Adams Morgan." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            civic: {
+              950: '#101B2B',
+              900: '#1A2B42',
+              800: '#253C5C',
+              700: '#35537D',
+              200: '#CDD7E5',
+              100: '#E8EEF5',
+              50: '#F4F7FB',
+            },
+            brick: {
+              700: '#9B3E28',
+              600: '#B84D34',
+              500: '#CE5D42',
+              400: '#E07960',
+              100: '#FBEAE5',
+              50: '#FEF6F4',
+            },
+            park: {
+              700: '#2D5A47',
+              600: '#3B735B',
+              100: '#E5F1EC',
+              50: '#F3F9F6',
+            },
+            stonewarm: {
+              200: '#E5DFD6',
+              100: '#F2EEE7',
+              50: '#FAF8F4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth page view transition */
+    .page-view {
+      display: none;
+      animation: civicReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes civicReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Subtle Washington DC rowhouse & neighborhood grid texture */
+    .civic-pattern {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(206, 93, 66, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(26, 43, 66, 0.06) 0%, transparent 45%),
+        linear-gradient(to right, rgba(26, 43, 66, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 43, 66, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+  </style>
+</head>
+<body class="bg-stonewarm-50 text-civic-950 font-sans antialiased flex flex-col min-h-screen selection:bg-brick-100 selection:text-brick-700">
+
+  <!-- Top Official Nonprofit Verification Ribbon -->
+  <div class="bg-civic-950 text-stonewarm-100 text-xs py-2.5 px-4 border-b border-civic-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+        <span class="inline-flex items-center gap-2 font-bold tracking-wide text-white uppercase">
+          <span class="w-2 h-2 rounded-full bg-brick-500"></span>
+          Adams Morgan Community Alliance
+        </span>
+        <span class="hidden md:inline text-civic-700">&bull;</span>
+        <span class="text-civic-200">501(c)(3) Nonprofit &bull; Federal EIN: <strong class="text-white font-mono">82-1834452</strong></span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <a href="mailto:query@adamsmorgancommunityalliance.bond" class="text-brick-400 hover:text-white underline decoration-brick-500 underline-offset-2 transition">
+          query@adamsmorgancommunityalliance.bond
+        </a>
+        <span class="hidden lg:inline text-civic-200/80">PO BOX 21344, WASHINGTON DC 20009</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Civic Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stonewarm-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Mark & Organization Title -->
+        <a href="#home" data-route="home" class="nav-link flex items-center gap-3.5 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-civic-900 group-hover:bg-brick-500 transition-colors flex items-center justify-center text-white shadow-sm shrink-0">
+            <!-- Custom DC Rowhouse Arch & Three-Star Emblem -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11l9-7 9 7" />
+              <path d="M5 10v10h14V10" />
+              <path d="M9 20v-5a3 3 0 0 1 6 0v5" />
+              <circle cx="8" cy="4.5" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="2.5" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="16" cy="4.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-civic-950 leading-none">
+              Adams Morgan Community Alliance
+            </span>
+            <span class="font-semibold text-[11px] tracking-widest text-brick-700 uppercase mt-1">
+              Washington, DC &bull; Neighborhood Vitality
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-1.5" aria-label="Primary Navigation">
+          <a href="#home" data-route="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Home
+          </a>
+          <a href="#about" data-route="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            About Us
+          </a>
+          <a href="#contact" data-route="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Contact Us
+          </a>
+          <a href="#privacy" data-route="privacy" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Privacy Policy
+          </a>
+          <a href="#terms" data-route="terms" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Terms of Use
+          </a>
+        </nav>
+
+        <!-- Desktop Action Button -->
+        <div class="hidden md:flex items-center">
+          <a href="#contact" data-route="contact" class="nav-link inline-flex items-center gap-2 bg-brick-500 hover:bg-brick-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all">
+            <span>Get Involved</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-civic-950 hover:bg-stonewarm-100 focus:outline-none focus:ring-2 focus:ring-civic-900">
+          <span class="sr-only">Toggle navigation menu</span>
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stonewarm-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <a href="#home" data-route="home" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">
+        Home
+      </a>
+      <a href="#about" data-route="about" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">
+        About Us
+      </a>
+      <a href="#contact" data-route="contact" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">
+        Contact Us
+      </a>
+      <a href="#privacy" data-route="privacy" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">
+        Privacy Policy
+      </a>
+      <a href="#terms" data-route="terms" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">
+        Terms of Use
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow">
+
+    <!-- =========================================================
+         PAGE 1: HOME
+         ========================================================= -->
+    <section id="page-home" class="page-view active" aria-labelledby="home-heading">
+
+      <!-- Civic Editorial Hero Section -->
+      <div class="relative bg-stonewarm-50 civic-pattern border-b border-stonewarm-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+            <!-- Left Column: Civic Mission & Dual CTAs -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-civic-100 border border-civic-700/20 text-xs sm:text-sm font-semibold text-civic-900">
+                <span class="w-2 h-2 rounded-full bg-brick-500"></span>
+                <span>Washington, DC 20009 &bull; 501(c)(3) Nonprofit (EIN: 82-1834452)</span>
+              </div>
+
+              <h1 id="home-heading" class="font-display text-3xl sm:text-5xl lg:text-[3.45rem] font-bold tracking-tight leading-[1.12] text-civic-950">
+                Championing Civic Voice, Cultural Vitality &amp; Connected Streets in <span class="italic text-brick-600">Adams Morgan</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-civic-900/85 leading-relaxed max-w-xl">
+                <strong>Adams Morgan Community Alliance</strong> brings together residents, independent local businesses, artists, and neighborhood stewards to protect historic character, nurture green spaces, and strengthen community life in Northwest Washington, DC.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                <a href="#contact" data-route="contact" class="nav-link inline-flex items-center justify-center gap-2 bg-brick-500 hover:bg-brick-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-md transition-all">
+                  <span>Join a Neighborhood Initiative</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+                <a href="#about" data-route="about" class="nav-link inline-flex items-center justify-center gap-2 bg-white hover:bg-stonewarm-100 text-civic-950 border border-stonewarm-200 font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-all">
+                  <span>Explore Our Mission</span>
+                </a>
+              </div>
+
+              <!-- Official Registry Strip -->
+              <div class="pt-4 border-t border-stonewarm-200 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-civic-800">
+                <span><strong>Official Domain:</strong> adamsmorgancommunityalliance.bond</span>
+                <span><strong>Federal EIN:</strong> <span class="font-mono font-bold text-civic-950">82-1834452</span></span>
+              </div>
+            </div>
+
+            <!-- Right Column: Historic DC Rowhouse & Neighborhood Photography + Floating Badge -->
+            <div class="lg:col-span-6">
+              <div class="relative">
+                <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-civic-900 to-brick-700 aspect-[4/3] relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1200&q=80"
+                    alt="Tree-lined historic Washington DC neighborhood streetscape with classic brick rowhouses"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <!-- Graceful Fallback Illustration -->
+                  <div class="hidden w-full h-full flex flex-col items-center justify-center text-white p-8 text-center">
+                    <svg class="w-16 h-16 text-brick-400 mb-3" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-7 9 7M5 10v10h14V10M9 20v-5a3 3 0 0 1 6 0v5" />
+                    </svg>
+                    <p class="font-display text-2xl font-bold">Adams Morgan Community Alliance</p>
+                    <p class="text-sm text-civic-100 mt-1">Civic Engagement &bull; Local Culture &bull; Green Spaces in DC</p>
+                  </div>
+                </div>
+
+                <!-- Floating Civic Impact Card -->
+                <div class="sm:absolute sm:-bottom-6 sm:-left-6 mt-4 sm:mt-0 bg-civic-900 text-white rounded-2xl p-5 shadow-xl border border-civic-700 max-w-xs">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brick-500 flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-xs uppercase tracking-wider text-brick-400 font-bold">20009 Stewardship</p>
+                      <p class="font-display text-base font-bold text-white">Neighbors Working Together</p>
+                    </div>
+                  </div>
+                  <p class="text-xs text-civic-100 mt-2.5 leading-relaxed">
+                    Advocating for pedestrian safety, independent merchants, public parks, and inclusive cultural life along 18th Street &amp; Columbia Road.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Three-Card Civic Snapshot Strip -->
+          <div class="grid sm:grid-cols-3 gap-4 sm:gap-6 mt-14 sm:mt-20">
+            <div class="bg-white rounded-2xl p-6 border border-stonewarm-200 shadow-sm flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brick-100 text-brick-700 flex items-center justify-center shrink-0 font-display font-bold text-lg">
+                DC
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-civic-700">Neighborhood Focus</p>
+                <p class="font-display font-bold text-lg text-civic-950">Adams Morgan, 20009</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-stonewarm-200 shadow-sm flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-park-100 text-park-700 flex items-center justify-center shrink-0 font-display font-bold text-lg">
+                501c3
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-civic-700">Tax-Exempt Charity</p>
+                <p class="font-display font-bold text-lg text-civic-950">Federal EIN: 82-1834452</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-stonewarm-200 shadow-sm flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-civic-900 text-white flex items-center justify-center shrink-0 font-display font-bold text-lg">
+                100%
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-civic-700">Community Driven</p>
+                <p class="font-display font-bold text-lg text-civic-950">Resident &amp; Merchant Voice</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Core Civic & Community Pillars -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-brick-600 mb-2">Core Focus Areas</p>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-civic-950">
+              How We Strengthen Adams Morgan Every Day
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-civic-800/85 max-w-md">
+            Grounded in neighborly collaboration, transparent civic dialogue, and respect for Adams Morgan's diverse heritage.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Pillar 1: Civic Advocacy & Neighborhood Planning -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-stonewarm-200 shadow-sm hover:shadow-lg transition-all flex flex-col group">
+            <div class="h-44 bg-gradient-to-br from-civic-900 to-civic-700 relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80"
+                alt="Neighbors and civic leaders gathered at a community forum discussing local planning"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full flex items-center justify-center text-white">
+                <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
+                </svg>
+              </div>
+              <span class="absolute top-3 left-3 bg-civic-950/85 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                01 &bull; Advocacy
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="font-display text-lg font-bold text-civic-950 mb-2">Civic Advocacy &amp; Public Forums</h3>
+              <p class="text-sm text-civic-800/90 leading-relaxed flex-grow">
+                Hosting open neighborhood forums on pedestrian safety, transit accessibility, historic preservation, and equitable urban planning across Ward 1.
+              </p>
+            </div>
+          </article>
+
+          <!-- Pillar 2: Small Business & Cultural Vitality -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-stonewarm-200 shadow-sm hover:shadow-lg transition-all flex flex-col group">
+            <div class="h-44 bg-gradient-to-br from-brick-600 to-civic-900 relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+                alt="Independent neighborhood cafe, local bookstore, and small business storefront"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full flex items-center justify-center text-white">
+                <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <span class="absolute top-3 left-3 bg-civic-950/85 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                02 &bull; Commerce &amp; Arts
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="font-display text-lg font-bold text-civic-950 mb-2">Small Business &amp; Cultural Vitality</h3>
+              <p class="text-sm text-civic-800/90 leading-relaxed flex-grow">
+                Championing independently owned shops, immigrant-founded restaurants, public murals, and neighborhood arts programming along 18th Street and Columbia Road.
+              </p>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Green Spaces & Streetscape Stewardship -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-stonewarm-200 shadow-sm hover:shadow-lg transition-all flex flex-col group">
+            <div class="h-44 bg-gradient-to-br from-park-700 to-civic-900 relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=800&q=80"
+                alt="Sunlit urban neighborhood park pathway surrounded by lush green trees and benches"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full flex items-center justify-center text-white">
+                <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <span class="absolute top-3 left-3 bg-civic-950/85 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                03 &bull; Green Spaces
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="font-display text-lg font-bold text-civic-950 mb-2">Parks, Trees &amp; Streetscapes</h3>
+              <p class="text-sm text-civic-800/90 leading-relaxed flex-grow">
+                Organizing volunteer park cleanups, tree-box planting days, and public plaza beautification at Kalorama Park, Unity Park, and Walter Pierce Park.
+              </p>
+            </div>
+          </article>
+
+          <!-- Pillar 4: Neighbor-to-Neighbor Community Support -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-stonewarm-200 shadow-sm hover:shadow-lg transition-all flex flex-col group">
+            <div class="h-44 bg-gradient-to-br from-civic-800 to-brick-700 relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80"
+                alt="Community volunteers packing fresh produce and neighborhood support kits together"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full flex items-center justify-center text-white">
+                <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <span class="absolute top-3 left-3 bg-civic-950/85 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                04 &bull; Mutual Aid
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="font-display text-lg font-bold text-civic-950 mb-2">Neighbor-to-Neighbor Support</h3>
+              <p class="text-sm text-civic-800/90 leading-relaxed flex-grow">
+                Connecting local families, seniors, and newcomers with seasonal food drives, youth mentorship workshops, and multilingual DC civic resource guides.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Interactive Neighborhood Initiatives & Community Programs Explorer -->
+      <div class="bg-civic-50 border-y border-stonewarm-200 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-civic-900 bg-civic-100 px-3.5 py-1 rounded-full">
+                Interactive Program Explorer
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-950">
+                Neighborhood Initiatives &amp; Community Programs
+              </h2>
+              <p class="text-civic-800/85 text-sm sm:text-base leading-relaxed">
+                Select an initiative track to see how <strong>Adams Morgan Community Alliance</strong> partners with residents, merchants, and local institutions across Washington, DC.
+              </p>
+              <div class="pt-2 text-xs text-civic-800 space-y-1">
+                <p><strong>Adams Morgan Community Alliance</strong> &bull; EIN: <span class="font-mono font-bold text-civic-950">82-1834452</span></p>
+                <p>PO BOX 21344, WASHINGTON DC 20009</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stonewarm-200 shadow-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6" role="tablist" aria-label="Neighborhood Initiatives and Programs">
+                  <button type="button" data-program="civic" class="program-tab px-4 py-2.5 rounded-xl text-xs font-bold border transition text-center bg-civic-900 text-white border-civic-900">
+                    Civic &amp; Street Safety
+                  </button>
+                  <button type="button" data-program="culture" class="program-tab px-4 py-2.5 rounded-xl text-xs font-bold border transition text-center bg-stonewarm-50 text-civic-950 border-stonewarm-200 hover:bg-stonewarm-100">
+                    Small Business &amp; Arts
+                  </button>
+                  <button type="button" data-program="parks" class="program-tab px-4 py-2.5 rounded-xl text-xs font-bold border transition text-center bg-stonewarm-50 text-civic-950 border-stonewarm-200 hover:bg-stonewarm-100">
+                    Parks &amp; Mutual Aid
+                  </button>
+                </div>
+
+                <div class="bg-stonewarm-50 rounded-2xl p-6 border border-stonewarm-200 space-y-4">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 id="prog-title" class="font-display font-bold text-xl text-civic-950">
+                      Neighborhood Civic Forums &amp; Safe Streets Coalition
+                    </h3>
+                    <span id="prog-badge" class="inline-block self-start sm:self-auto px-3 py-1 rounded-full bg-brick-100 text-brick-700 text-xs font-bold">
+                      Resident Voice
+                    </span>
+                  </div>
+                  <p id="prog-desc" class="text-sm text-civic-900/85 leading-relaxed">
+                    Monthly community roundtables bringing residents together with local representatives, urban planners, and neighborhood associations to champion crosswalk safety, accessible sidewalks, and thoughtful neighborhood preservation.
+                  </p>
+                  <div id="prog-tags" class="flex flex-wrap gap-2 pt-1">
+                    <span class="px-3 py-1 rounded-lg bg-white border border-stonewarm-200 text-civic-950 text-xs font-semibold">Pedestrian &amp; Bike Safety</span>
+                    <span class="px-3 py-1 rounded-lg bg-white border border-stonewarm-200 text-civic-950 text-xs font-semibold">Ward 1 Community Forums</span>
+                    <span class="px-3 py-1 rounded-lg bg-white border border-stonewarm-200 text-civic-950 text-xs font-semibold">Historic Preservation</span>
+                  </div>
+                  <div class="pt-3 border-t border-stonewarm-200 flex items-center justify-between">
+                    <a href="#contact" data-route="contact" class="nav-link inline-flex items-center gap-1.5 text-sm font-bold text-brick-600 hover:text-brick-700">
+                      <span id="prog-cta">Join Our Next Civic Roundtable &rarr;</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Call to Action Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="bg-civic-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="space-y-3 max-w-2xl relative z-10">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-brick-400 bg-civic-800 px-3.5 py-1 rounded-full border border-civic-700">
+              Adams Morgan &bull; Washington, DC
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              Partner With Adams Morgan Community Alliance
+            </h2>
+            <p class="text-civic-100 text-sm sm:text-base leading-relaxed">
+              Whether you live on a quiet rowhouse block, run an independent shop on 18th Street, or want to verify our 501(c)(3) status (EIN: <strong>82-1834452</strong>), reach us at <a href="mailto:query@adamsmorgancommunityalliance.bond" class="text-brick-400 font-semibold underline">query@adamsmorgancommunityalliance.bond</a> or via mail at <strong>PO BOX 21344, WASHINGTON DC 20009</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0 relative z-10">
+            <a href="#contact" data-route="contact" class="nav-link bg-brick-500 hover:bg-brick-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition">
+              Contact Us
+            </a>
+            <a href="#about" data-route="about" class="nav-link bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-xl transition">
+              About Our Alliance
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: ABOUT US
+         ========================================================= -->
+    <section id="page-about" class="page-view" aria-labelledby="about-heading">
+      <!-- About Us Header Banner -->
+      <div class="relative bg-civic-900 text-white overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80"
+          alt="Diverse Washington DC neighborhood volunteers smiling together in community solidarity"
+          class="absolute inset-0 w-full h-full object-cover opacity-20"
+          onerror="this.style.display='none';"
+        />
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <p class="text-xs font-bold uppercase tracking-widest text-brick-400 mb-2">Who We Are</p>
+          <h1 id="about-heading" class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+            About Adams Morgan Community Alliance
+          </h1>
+          <p class="text-civic-100 text-base sm:text-lg max-w-3xl leading-relaxed">
+            A Washington, DC 501(c)(3) nonprofit organization dedicated to neighborhood advocacy, civic engagement, local small business and cultural vitality, green spaces, and community support in Adams Morgan.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column: Narrative, Mission, Vision & Guiding Principles -->
+          <div class="lg:col-span-7 space-y-6 text-civic-900 leading-relaxed">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-950">
+              Rooted in Adams Morgan's History of Civic Solidarity
+            </h2>
+            <p>
+              Named after the historic unification of the segregated Adams and Morgan elementary schools in the 1950s, <strong>Adams Morgan</strong> has long stood as one of Washington, DC's most vibrant, multicultural, and civically engaged neighborhoods.
+            </p>
+            <p>
+              <strong>Adams Morgan Community Alliance</strong> (Federal EIN: <strong>82-1834452</strong>) carries that neighborly legacy forward. Based in Washington, DC 20009, we serve as a collaborative bridge among longtime residents, renters, homeowners, independent entrepreneurs, artists, and community volunteers—working together to keep our neighborhood welcoming, safe, green, and culturally dynamic.
+            </p>
+
+            <!-- Featured About Us Photography Card -->
+            <div class="rounded-3xl overflow-hidden border border-stonewarm-200 shadow-sm bg-gradient-to-r from-civic-900 to-park-700">
+              <div class="aspect-[16/9] relative">
+                <img
+                  src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=80"
+                  alt="Community volunteers planting greenery and caring for neighborhood public spaces"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-full h-full flex items-center justify-center text-white p-6 text-center">
+                  <p class="font-display text-xl font-bold">Stewarding Civic Life, Local Culture &amp; Green Spaces in 20009</p>
+                </div>
+              </div>
+              <div class="bg-white p-5 border-t border-stonewarm-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-civic-800">
+                <span class="font-bold text-civic-950">Neighborhood Stewardship in Action</span>
+                <span>Mailing Address: PO BOX 21344, WASHINGTON DC 20009</span>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="bg-white p-6 rounded-2xl border border-stonewarm-200 shadow-sm">
+                <span class="inline-block text-xs font-bold text-brick-600 uppercase tracking-wider mb-1">Our Mission</span>
+                <h3 class="font-display font-bold text-lg text-civic-950 mb-2">Empowering Neighborhood Life</h3>
+                <p class="text-sm text-civic-800/90">To strengthen civic participation, support independent local businesses and arts, protect green spaces, and foster neighbor-to-neighbor mutual aid in Adams Morgan.</p>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-stonewarm-200 shadow-sm">
+                <span class="inline-block text-xs font-bold text-park-700 uppercase tracking-wider mb-1">Our Vision</span>
+                <h3 class="font-display font-bold text-lg text-civic-950 mb-2">A Thriving, Inclusive 20009</h3>
+                <p class="text-sm text-civic-800/90">A connected Washington, DC community where every resident has an active civic voice, small businesses flourish, and public parks remain vibrant for generations.</p>
+              </div>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-civic-950 pt-2">
+              Our Guiding Principles
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-4 pt-1">
+              <div class="bg-white p-5 rounded-2xl border border-stonewarm-200 shadow-sm">
+                <span class="inline-block text-xs font-bold text-brick-600 uppercase tracking-wider mb-1">01 &bull; Inclusive Voice</span>
+                <h4 class="font-display font-bold text-civic-950 mb-1.5">Every Neighbor Heard</h4>
+                <p class="text-sm text-civic-800/85">We welcome perspectives across generations, languages, renters, and homeowners so community decisions reflect all of Adams Morgan.</p>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-stonewarm-200 shadow-sm">
+                <span class="inline-block text-xs font-bold text-park-700 uppercase tracking-wider mb-1">02 &bull; Local Vitality</span>
+                <h4 class="font-display font-bold text-civic-950 mb-1.5">Independent Spirit</h4>
+                <p class="text-sm text-civic-800/85">We celebrate the small businesses, music venues, and cultural traditions that make Adams Morgan unmistakable.</p>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-stonewarm-200 shadow-sm">
+                <span class="inline-block text-xs font-bold text-civic-700 uppercase tracking-wider mb-1">03 &bull; Environmental Care</span>
+                <h4 class="font-display font-bold text-civic-950 mb-1.5">Greener Blocks &amp; Parks</h4>
+                <p class="text-sm text-civic-800/85">We invest hands-on volunteer energy into urban tree canopy care, clean sidewalks, and accessible neighborhood parks.</p>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-stonewarm-200 shadow-sm">
+                <span class="inline-block text-xs font-bold text-brick-600 uppercase tracking-wider mb-1">04 &bull; Accountability</span>
+                <h4 class="font-display font-bold text-civic-950 mb-1.5">Transparent Stewardship</h4>
+                <p class="text-sm text-civic-800/85">As a 501(c)(3) public charity, we uphold transparent governance and responsible stewardship of community contributions.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Official 501(c)(3) Nonprofit Credentials Box -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stonewarm-200 shadow-md space-y-6">
+              <div class="border-b border-stonewarm-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-park-700">Public Registry Profile</span>
+                <h2 class="font-display text-xl font-bold text-civic-950 mt-1">Official Nonprofit Credentials</h2>
+              </div>
+
+              <dl class="space-y-4 text-sm">
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-civic-700/75">Legal Organization Name</dt>
+                  <dd class="font-bold text-civic-950 text-base mt-0.5">Adams Morgan Community Alliance</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-civic-700/75">Federal Tax ID (EIN)</dt>
+                  <dd class="font-mono font-bold text-civic-950 text-base mt-0.5">82-1834452</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-civic-700/75">Tax-Exempt Classification</dt>
+                  <dd class="font-medium text-civic-900 mt-0.5">501(c)(3) Public Charity Nonprofit</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-civic-700/75">Mailing Address</dt>
+                  <dd class="font-medium text-civic-900 mt-0.5">PO BOX 21344, WASHINGTON DC 20009</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-civic-700/75">Official Email</dt>
+                  <dd class="mt-0.5">
+                    <a href="mailto:query@adamsmorgancommunityalliance.bond" class="font-semibold text-brick-600 hover:underline break-all">
+                      query@adamsmorgancommunityalliance.bond
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-civic-700/75">Official Domain</dt>
+                  <dd class="font-semibold text-civic-950 mt-0.5">adamsmorgancommunityalliance.bond</dd>
+                </div>
+              </dl>
+
+              <div class="pt-2">
+                <a href="#contact" data-route="contact" class="nav-link w-full inline-flex items-center justify-center bg-civic-900 hover:bg-civic-800 text-white font-semibold py-3.5 px-5 rounded-xl transition">
+                  Connect With Our Alliance
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: CONTACT US
+         ========================================================= -->
+    <section id="page-contact" class="page-view" aria-labelledby="contact-heading">
+      <div class="bg-civic-900 text-white py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-widest text-brick-400 mb-2">Get In Touch</p>
+          <h1 id="contact-heading" class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+            Contact Us
+          </h1>
+          <p class="text-civic-100 text-base sm:text-lg max-w-3xl leading-relaxed">
+            Reach out to <strong>Adams Morgan Community Alliance</strong> for civic forum participation, local business and arts collaboration, volunteer cleanups, or 501(c)(3) verification.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
+
+          <!-- Left Column: Official Organization Contact Card -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stonewarm-200 shadow-sm space-y-6">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-brick-700 bg-brick-50 px-3 py-1 rounded-full mb-2">
+                  Official Directory
+                </span>
+                <h2 class="font-display text-2xl font-bold text-civic-950">
+                  Adams Morgan Community Alliance
+                </h2>
+                <p class="text-sm text-civic-800/80 mt-1">
+                  Official organizational details for neighborhood correspondence, partnerships, and grant verification.
+                </p>
+              </div>
+
+              <div class="space-y-5 pt-2">
+                <!-- Organization Name -->
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-civic-100 text-civic-900 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-civic-700/75">Organization Name</p>
+                    <p class="font-bold text-civic-950 text-base">Adams Morgan Community Alliance</p>
+                  </div>
+                </div>
+
+                <!-- Email + One-Click Copy Button -->
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-brick-100 text-brick-700 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-bold uppercase tracking-wider text-civic-700/75">Email</p>
+                    <a href="mailto:query@adamsmorgancommunityalliance.bond" class="font-semibold text-brick-600 hover:underline break-all block mt-0.5">
+                      query@adamsmorgancommunityalliance.bond
+                    </a>
+                    <button id="copy-email-btn" type="button" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-civic-950 bg-civic-100 hover:bg-civic-200 px-3 py-1.5 rounded-lg transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      <span id="copy-email-label">Copy Email Address</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Federal EIN -->
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-park-100 text-park-700 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-civic-700/75">Federal EIN</p>
+                    <p class="font-mono font-bold text-civic-950 text-base">82-1834452</p>
+                  </div>
+                </div>
+
+                <!-- Mailing Address -->
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-civic-700/75">Address</p>
+                    <p class="font-bold text-civic-950 text-base">PO BOX 21344, WASHINGTON DC 20009</p>
+                  </div>
+                </div>
+
+                <!-- Official Domain -->
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-civic-100 text-civic-900 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-civic-700/75">Official Domain... (31 KB left)
